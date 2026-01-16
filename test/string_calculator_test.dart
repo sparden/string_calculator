@@ -55,5 +55,9 @@ void main() {
       expect(calculator.add('2,1001'), equals(2));
       expect(calculator.add('1000,1001,6'), equals(1006));
     });
+
+    test('should support delimiters of any length', () {
+      expect(calculator.add('//[***]\n1***2***3'), equals(6));
+    });
   });
 }
