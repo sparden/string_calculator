@@ -25,6 +25,10 @@ class StringCalculator {
       throw Exception('negative numbers not allowed: ${negatives.join(', ')}');
     }
 
-    return nums.reduce((a, b) => a + b);
+    // Filter out numbers greater than 1000
+    final validNums = nums.where((n) => n <= 1000).toList();
+    if (validNums.isEmpty) return 0;
+
+    return validNums.reduce((a, b) => a + b);
   }
 }
