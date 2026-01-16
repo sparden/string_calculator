@@ -17,6 +17,14 @@ class StringCalculator {
     // Replace newlines with the delimiter to normalize
     final normalized = numbersPart.replaceAll('\n', delimiter);
     final parts = normalized.split(delimiter);
-    return parts.map(int.parse).reduce((a, b) => a + b);
+    final nums = parts.map(int.parse).toList();
+
+    // Check for negative numbers
+    final negatives = nums.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('negative numbers not allowed: ${negatives.join(', ')}');
+    }
+
+    return nums.reduce((a, b) => a + b);
   }
 }
