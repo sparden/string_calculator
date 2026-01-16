@@ -50,5 +50,10 @@ void main() {
             e.toString().contains('negative numbers not allowed: -2, -4'))),
       );
     });
+
+    test('should ignore numbers greater than 1000', () {
+      expect(calculator.add('2,1001'), equals(2));
+      expect(calculator.add('1000,1001,6'), equals(1006));
+    });
   });
 }
