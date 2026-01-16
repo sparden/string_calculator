@@ -32,5 +32,23 @@ void main() {
     test('should support custom delimiter', () {
       expect(calculator.add('//;\n1;2'), equals(3));
     });
+
+    test('should throw exception for negative number', () {
+      expect(
+        () => calculator.add('1,-2,3'),
+        throwsA(predicate((e) =>
+            e is Exception &&
+            e.toString().contains('negative numbers not allowed: -2'))),
+      );
+    });
+
+    test('should throw exception for multiple negative numbers', () {
+      expect(
+        () => calculator.add('1,-2,3,-4'),
+        throwsA(predicate((e) =>
+            e is Exception &&
+            e.toString().contains('negative numbers not allowed: -2, -4'))),
+      );
+    });
   });
 }
