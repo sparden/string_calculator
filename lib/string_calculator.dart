@@ -7,23 +7,28 @@ class StringCalculator {
     String delimiter = ',';
     String numbersPart = numbers;
 
+    List<String> delimiters = [','];
+
     // Check for custom delimiter format: //[delimiter]\n or //delimiter\n
     if (numbers.startsWith('//')) {
       final newlineIndex = numbers.indexOf('\n');
       final delimiterPart = numbers.substring(2, newlineIndex);
       numbersPart = numbers.substring(newlineIndex + 1);
 
-      // Handle bracket-enclosed delimiter format: //[delimiter]\n
-      if (delimiterPart.startsWith('[') && delimiterPart.endsWith(']')) {
-        delimiter = delimiterPart.substring(1, delimiterPart.length - 1);
+      // Handle bracket-enclosed delimiter format: //[delim1][delim2]...\n
+      if (delimiterPart.contains('[')) {
+        delimiters = _extractDelimiters(delimiterPart);
       } else {
-        delimiter = delimiterPart;
+        delimiters = [delimiterPart];
       }
     }
 
-    // Replace newlines with the delimiter to normalize
-    final normalized = numbersPart.replaceAll('\n', delimiter);
-    final parts = normalized.split(delimiter);
+    // Replace all delimiters with the first one to normalize
+    String normalized = numbersPart.replaceAll('\n', delimiters.first);
+    for (final delim in delimiters.skip(1)) {
+      normalized = normalized.replaceAll(delim, delimiters.first);
+    }
+    final parts = normalized.split(delimiters.first);
     final nums = parts.map(int.parse).toList();
 
     // Check for negative numbers
@@ -37,5 +42,15 @@ class StringCalculator {
     if (validNums.isEmpty) return 0;
 
     return validNums.reduce((a, b) => a + b);
+  }
+
+  /// Extract multiple delimiters from format like [delim1][delim2]
+  List<String> _extractDelimiters(String delimiterPart) {
+    final delimiters = <String>[];
+    final regex = RegExp(r'\[([^\]]+)\]');
+    for (final match in regex.allMatches(delimiterPart)) {
+      delimiters.add(match.group(1)!);
+    }
+    return delimiters;
   }
 }
