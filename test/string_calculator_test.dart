@@ -16,5 +16,9 @@ void main() {
     test('should return the number for a single number', () {
       expect(calculator.add('1'), equals(1));
     });
+
+    test('should return sum of two comma-separated numbers', () {
+      expect(calculator.add('1,2'), equals(3));
+    });
   });
 }
