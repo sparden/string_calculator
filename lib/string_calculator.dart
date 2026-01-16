@@ -4,9 +4,7 @@ class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
 
-    String delimiter = ',';
     String numbersPart = numbers;
-
     List<String> delimiters = [','];
 
     // Check for custom delimiter format: //[delimiter]\n or //delimiter\n
