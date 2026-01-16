@@ -9,6 +9,8 @@ void main() {
   });
 
   group('StringCalculator', () {
-    // Tests will be added here following TDD
+    test('should return 0 for empty string', () {
+      expect(calculator.add(''), equals(0));
+    });
   });
 }
