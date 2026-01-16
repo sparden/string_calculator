@@ -24,5 +24,9 @@ void main() {
     test('should handle unknown amount of numbers', () {
       expect(calculator.add('1,2,3,4,5'), equals(15));
     });
+
+    test('should handle newline as delimiter', () {
+      expect(calculator.add('1\n2,3'), equals(6));
+    });
   });
 }
