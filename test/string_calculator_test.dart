@@ -92,6 +92,14 @@ void main() {
         expect(calculator.add(',1,2,'), equals(3));
         expect(calculator.add(',,1,,2,,'), equals(3));
       });
+
+      test('should handle only delimiters (no numbers)', () {
+        expect(calculator.add(',,,'), equals(0));
+      });
+
+      test('should handle whitespace in numbers', () {
+        expect(calculator.add(' 1 , 2 '), equals(3));
+      });
     });
   });
 }
