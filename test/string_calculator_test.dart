@@ -73,5 +73,12 @@ void main() {
       expect(calculator.add('1001'), equals(0));
       expect(calculator.add('999,1000,1001'), equals(1999));
     });
+
+    test('should throw FormatException for invalid input', () {
+      expect(
+        () => calculator.add('1,a,3'),
+        throwsA(isA<FormatException>()),
+      );
+    });
   });
 }
