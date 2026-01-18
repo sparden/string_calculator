@@ -27,7 +27,10 @@ class StringCalculator {
       normalized = normalized.replaceAll(delim, delimiters.first);
     }
     final parts = normalized.split(delimiters.first);
-    final nums = parts.map(int.parse).toList();
+    final nums = parts
+        .where((part) => part.isNotEmpty)
+        .map(int.parse)
+        .toList();
 
     // Check for negative numbers
     final negatives = nums.where((n) => n < 0).toList();
