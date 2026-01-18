@@ -3,12 +3,27 @@
 .packages
 build/
 pubspec.lock
+*.dart.js
+*.js_
+*.js.deps
+*.js.map
 
 # IDE
 .idea/
 .vscode/
 *.iml
+*.swp
+*.swo
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+*~
+
+# Coverage
+coverage/
+.test_coverage/
+
+# Logs
+*.log
