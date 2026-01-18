@@ -80,5 +80,10 @@ void main() {
         throwsA(isA<FormatException>()),
       );
     });
+
+    test('should handle leading and trailing delimiters', () {
+      expect(calculator.add(',1,2,'), equals(3));
+      expect(calculator.add(',,1,,2,,'), equals(3));
+    });
   });
 }
