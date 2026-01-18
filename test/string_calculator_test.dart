@@ -67,5 +67,11 @@ void main() {
     test('should support multiple delimiters with length > 1', () {
       expect(calculator.add('//[**][%%]\n1**2%%3'), equals(6));
     });
+
+    test('should include 1000 but exclude 1001 (boundary test)', () {
+      expect(calculator.add('1000'), equals(1000));
+      expect(calculator.add('1001'), equals(0));
+      expect(calculator.add('999,1000,1001'), equals(1999));
+    });
   });
 }
